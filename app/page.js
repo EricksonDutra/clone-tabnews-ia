@@ -58,7 +58,7 @@ export default function Home() {
 
         <section className="content">
           <div className="status">
-            <span /> EM CONSTRUÇÃO
+            <span /> SITE EM MANUTENÇÃO
           </div>
           <h1>
             Uma pausa para
