@@ -12,6 +12,10 @@
 - `npm run lint` executa o ESLint.
 - `npm run format` aplica a formatação. `npm run format:check` verifica a formatação sem alterar os arquivos.
 
+## Testes E2E
+
+- Toda rota precisa de um teste E2E que faça uma requisição HTTP ao servidor Next.js em execução. A suíte deve rodar com um PostgreSQL real, e os testes de rotas que usam o banco devem verificar o comportamento com conexões reais. Use o mesmo procedimento localmente e na CI, sem mocks do servidor ou do banco.
+
 ## Lint e formatação
 
 - O ESLint 9 usa a configuração plana em `eslint.config.mjs` com `eslint-config-next/core-web-vitals`.
