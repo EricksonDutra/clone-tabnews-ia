@@ -106,8 +106,3 @@ test("o status reflete a hora e as conexões reais do PostgreSQL", async () => {
     await client.end();
   }
 }, 15_000);
-
-test("consulta o JSON da rota de status", async () => {
-  const response = await fetch(`${baseUrl}/api/v1/status`);
-  await response.json();
-});
