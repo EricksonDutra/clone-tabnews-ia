@@ -29,10 +29,10 @@ docker compose up -d --wait
 Conecte-se a `127.0.0.1:5432` com o banco, o usuário e a senha definidos no
 `.env.development`. Os dados ficam no volume Docker `postgres_data`.
 
-No ambiente Preview da Vercel, configure `DATABASE_URL` com a URL de conexão
-do Neon. Quando preenchida, ela tem prioridade sobre as credenciais separadas.
-O SSL fica habilitado por padrão para a URL e o driver respeita o `sslmode`
-informado nela.
+Na Vercel, configure `DATABASE_URL` com a URL de conexão do Neon nos ambientes
+Preview e Production. Quando preenchida, ela tem prioridade sobre as
+credenciais separadas. O SSL fica habilitado por padrão para a URL e o driver
+respeita o `sslmode` informado nela.
 
 ## Testes
 
