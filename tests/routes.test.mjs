@@ -1,6 +1,8 @@
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
+import pg from "pg";
 import { afterAll, beforeAll, expect, test } from "vitest";
+import { databaseConfig } from "../infra/database.mjs";
 
 const require = createRequire(import.meta.url);
 let server;
@@ -71,3 +73,36 @@ test("uma rota inexistente retorna 404", async () => {
 
   expect(response.status).toBe(404);
 });
+
+test("o status reflete a hora e as conexões reais do PostgreSQL", async () => {
+  const startedAt = Date.now();
+  const initialResponse = await fetch(`${baseUrl}/api/v1/status`);
+  expect(initialResponse.status).toBe(200);
+  const initialStatus = await initialResponse.json();
+  const updatedAt = new Date(initialStatus.updated_at);
+
+  expect(updatedAt.toISOString()).toBe(initialStatus.updated_at);
+  expect(updatedAt.getTime()).toBeGreaterThanOrEqual(startedAt);
+  expect(updatedAt.getTime()).toBeLessThanOrEqual(Date.now());
+
+  const client = new pg.Client(databaseConfig);
+  try {
+    await client.connect();
+    const version = await client.query("SHOW server_version");
+    const maxConnections = await client.query("SHOW max_connections");
+
+    const response = await fetch(`${baseUrl}/api/v1/status`);
+    expect(response.status).toBe(200);
+    const status = await response.json();
+
+    expect(status.dependencies.database).toEqual({
+      version: version.rows[0].server_version,
+      max_connections: Number(maxConnections.rows[0].max_connections),
+      opened_connections:
+        initialStatus.dependencies.database.opened_connections + 1,
+    });
+    expect(status.dependencies.database.opened_connections).toBeGreaterThan(1);
+  } finally {
+    await client.end();
+  }
+}, 15_000);
