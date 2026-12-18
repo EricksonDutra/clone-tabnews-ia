@@ -64,5 +64,11 @@ jobs:
       - name: Install dependencies
         run: npm ci --include=dev
 
+      - name: Start PostgreSQL for E2E tests
+        run: |
+          umask 077
+          sed "s/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=$(openssl rand -hex 24)/" .env.development.example > .env.development
+          docker compose up -d --wait
+
       - name: Vitest
         run: npm test
