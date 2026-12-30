@@ -12,6 +12,12 @@
 - `npm run lint` executa o ESLint.
 - `npm run format` aplica a formatação. `npm run format:check` verifica a formatação sem alterar os arquivos.
 
+## Fluxo de trabalho com Git
+
+- Siga o GitHub Flow. Antes de iniciar cada mudança, mude para a `main` e atualize-a com `git pull --ff-only origin main`. Crie uma branch de trabalho a partir dessa `main` atualizada.
+- Envie a branch ao GitHub, abra um pull request com destino à `main` e faça o merge pelo pull request.
+- Depois de confirmar o merge, atualize a `main` local e apague a branch de trabalho no repositório local e no `origin`.
+
 ## Testes E2E
 
 - Toda rota precisa de um teste E2E que faça uma requisição HTTP ao servidor Next.js em execução. A suíte deve rodar com um PostgreSQL real, e os testes de rotas que usam o banco devem verificar o comportamento com conexões reais. Use o mesmo procedimento localmente e na CI, sem mocks do servidor ou do banco.
